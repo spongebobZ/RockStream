@@ -25,17 +25,67 @@ public class FixedWriter {
      * @param password 密码
      * @param zoneId 时区
      */
-    public FixedWriter( String db, String table, String feHost, int loadPort, String username, String password, String zoneId, Set<String> partialColumns) {
-        this.db = db;
-        this.table = table;
-        this.outputFormat = new StarRocksPipeOutputFormat(feHost, loadPort, username, password,
+    private FixedWriter(Builder builder) {
+        this.db = builder.db;
+        this.table = builder.table;
+        String finalColumnExpression = String.join(",", builder.partialColumns);
+        if (builder.columnExpression != null && !builder.columnExpression.trim().isEmpty()) {
+            finalColumnExpression = finalColumnExpression + "," + builder.columnExpression;
+        }
+        this.outputFormat = new StarRocksPipeOutputFormat(builder.feHost, builder.loadPort, builder.username, builder.password,
                 StreamLoadHeaderBuilder.builder()
                         .setBatchOutput()
-                        .setTimezone(zoneId)
+                        .setTimezone(builder.zoneId)
                         .setIgnoreSize()
                         .setPartialUpdate()
-                        .setColumns(String.join(",", partialColumns))
-                        .build(), zoneId);
+                        .setColumns(finalColumnExpression)
+                        .build(), builder.zoneId);
+    }
+
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    @lombok.Setter
+    @lombok.experimental.Accessors(fluent = true, chain = true)
+    public static class Builder {
+        private String db;
+        private String table;
+        private String feHost;
+        /** 默认端口  */
+        private int loadPort = 8030;
+        private String username;
+        private String password;
+        private String zoneId = "Asia/Shanghai";
+        private Set<String> partialColumns;
+        /** 列表达式，多个表达式用英文逗号分隔，如：update_time=unix_timestamp()*1000 */
+        private String columnExpression;
+
+        public FixedWriter build() {
+            // 参数验证
+            if (feHost == null || feHost.trim().isEmpty()) {
+                throw new IllegalArgumentException("FE主机地址不能为空");
+            }
+            if (username == null || username.trim().isEmpty()) {
+                throw new IllegalArgumentException("用户名不能为空");
+            }
+            if (password == null) {
+                throw new IllegalArgumentException("密码不能为null");
+            }
+            if (loadPort <= 0 || loadPort > 65535) {
+                throw new IllegalArgumentException("加载端口必须在1-65535之间");
+            }
+            if (db == null || db.trim().isEmpty()) {
+                throw new IllegalArgumentException("数据库名不能为空");
+            }
+            if (table == null || table.trim().isEmpty()) {
+                throw new IllegalArgumentException("表名不能为空");
+            }
+            if (partialColumns == null || partialColumns.isEmpty()) {
+                throw new IllegalArgumentException("参与更新的字段不能为空");
+            }
+            return new FixedWriter(this);
+        }
     }
 
     /**

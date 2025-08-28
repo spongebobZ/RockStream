@@ -3,8 +3,6 @@ package io.xiaocwan.rockstream.writer;
 import com.google.common.annotations.VisibleForTesting;
 import io.xiaocwan.rockstream.connection.ConnectionConfig;
 import io.xiaocwan.rockstream.connection.SimpleConnectionProvider;
-import com.xiaocwan.filler.*;
-import io.xiaocwan.filler.*;
 import io.xiaocwan.rockstream.filler.*;
 import io.xiaocwan.rockstream.output.StarRocksOutputFormat;
 import io.xiaocwan.rockstream.output.StarRocksPipeOutputFormat;
@@ -91,7 +89,7 @@ public class MixWriter {
         private int jdbcPort = 9030;
         private String username;
         private String password;
-        private String zoneId;
+        private String zoneId = "Asia/Shanghai";
         // 默认不启用缓存
         private boolean enableCache = false;
         // 默认缓存TTL为5分钟
