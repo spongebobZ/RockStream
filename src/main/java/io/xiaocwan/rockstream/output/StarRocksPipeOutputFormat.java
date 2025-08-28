@@ -1,8 +1,8 @@
-package com.xiaocwan.output;
+package io.xiaocwan.rockstream.output;
 
 import com.fasterxml.jackson.core.JsonGenerator;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.xiaocwan.json.JsonUtil;
+import io.xiaocwan.rockstream.json.JsonUtil;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.http.Header;
 import org.apache.http.ParseException;

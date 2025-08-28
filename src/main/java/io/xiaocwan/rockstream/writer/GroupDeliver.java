@@ -1,4 +1,4 @@
-package com.xiaocwan.writer;
+package io.xiaocwan.rockstream.writer;
 
 import lombok.Getter;
 

@@ -4,15 +4,15 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>io.github.spongebobz</groupId>
-    <artifactId>starrocks-streamload</artifactId>
+    <groupId>io.xiaocwan</groupId>
+    <artifactId>rockstream</artifactId>
     <version>1.0.0</version>
     <packaging>jar</packaging>
 
      <!-- 项目描述信息 -->
     <name>StarRocks Stream Load Output</name>
     <description>A high-performance StarRocks data writing and caching framework with flexible data filling strategies and intelligent cache optimization.</description>
-    <url>https://github.com/spongebobz/StarRocksStreamloadOutput</url>
+    <url>https://github.com/spongebobz/RockStream</url>
 
     <!-- 许可证信息 -->
     <licenses>
@@ -39,9 +39,9 @@
 
     <!-- SCM 信息 -->
     <scm>
-        <connection>scm:git:https://github.com/spongebobz/StarRocksStreamloadOutput.git</connection>
-        <developerConnection>scm:git:https://github.com/spongebobz/StarRocksStreamloadOutput.git</developerConnection>
-        <url>https://github.com/spongebobz/StarRocksStreamloadOutput</url>
+        <connection>scm:git:https://github.com/spongebobz/RockStream.git</connection>
+        <developerConnection>scm:git:https://github.com/spongebobz/RockStream.git</developerConnection>
+        <url>https://github.com/spongebobz/RockStream</url>
         <tag>HEAD</tag>
     </scm>
 

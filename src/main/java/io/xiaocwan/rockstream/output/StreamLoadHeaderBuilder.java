@@ -1,4 +1,4 @@
-package com.xiaocwan.output;
+package io.xiaocwan.rockstream.output;
 
 import java.util.HashMap;
 import java.util.Map;

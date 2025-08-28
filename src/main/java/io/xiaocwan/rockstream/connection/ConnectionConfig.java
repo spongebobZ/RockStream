@@ -1,4 +1,4 @@
-package com.xiaocwan.connection;
+package io.xiaocwan.rockstream.connection;
 
 import lombok.Builder;
 import lombok.Data;

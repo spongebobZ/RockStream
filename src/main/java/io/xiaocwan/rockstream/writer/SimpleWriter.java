@@ -1,9 +1,9 @@
-package com.xiaocwan.writer;
+package io.xiaocwan.rockstream.writer;
 
 
-import com.xiaocwan.output.StarRocksOutputFormat;
-import com.xiaocwan.output.StarRocksPipeOutputFormat;
-import com.xiaocwan.output.StreamLoadHeaderBuilder;
+import io.xiaocwan.rockstream.output.StarRocksOutputFormat;
+import io.xiaocwan.rockstream.output.StarRocksPipeOutputFormat;
+import io.xiaocwan.rockstream.output.StreamLoadHeaderBuilder;
 
 import java.util.Collection;
 

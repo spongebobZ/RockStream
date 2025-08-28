@@ -1,4 +1,4 @@
-package com.xiaocwan.output;
+package io.xiaocwan.rockstream.output;
 
 /**
  * starrocks streamload http headers

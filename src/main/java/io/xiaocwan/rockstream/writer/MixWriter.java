@@ -1,12 +1,14 @@
-package com.xiaocwan.writer;
+package io.xiaocwan.rockstream.writer;
 
 import com.google.common.annotations.VisibleForTesting;
-import com.xiaocwan.connection.ConnectionConfig;
-import com.xiaocwan.connection.SimpleConnectionProvider;
+import io.xiaocwan.rockstream.connection.ConnectionConfig;
+import io.xiaocwan.rockstream.connection.SimpleConnectionProvider;
 import com.xiaocwan.filler.*;
-import com.xiaocwan.output.StarRocksOutputFormat;
-import com.xiaocwan.output.StarRocksPipeOutputFormat;
-import com.xiaocwan.output.StreamLoadHeaderBuilder;
+import io.xiaocwan.filler.*;
+import io.xiaocwan.rockstream.filler.*;
+import io.xiaocwan.rockstream.output.StarRocksOutputFormat;
+import io.xiaocwan.rockstream.output.StarRocksPipeOutputFormat;
+import io.xiaocwan.rockstream.output.StreamLoadHeaderBuilder;
 
 import java.sql.SQLException;
 import java.util.Collection;
@@ -69,7 +71,7 @@ public class MixWriter {
     }
 
     /**
-     * 创建Builder实例
+     * 适用于通过streamload在非固定更新字段的场景批量更新主键表数据
      *
      * @return Builder实例
      */

@@ -1,8 +1,8 @@
-package com.xiaocwan.filler;
+package io.xiaocwan.rockstream.filler;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
-import com.xiaocwan.connection.SimpleConnectionProvider;
+import io.xiaocwan.rockstream.connection.SimpleConnectionProvider;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -11,30 +11,40 @@ import java.sql.SQLException;
 import java.util.*;
 import java.util.concurrent.TimeUnit;
 
-public class MultiKeyFiller implements GroupFiller {
+public class MultiKeyCacheFiller implements GroupFiller {
     private final String database;
     private final String tableName;
     private final Set<String> keys;
+    private final Cache<String, Map<String, Object>> cache;
     private final SimpleConnectionProvider connectionProvider;
 
-    public MultiKeyFiller(String database, String tableName, Set<String> keys, SimpleConnectionProvider connectionProvider) {
+    public MultiKeyCacheFiller(String database, String tableName, Set<String> keys, int cacheTtl, SimpleConnectionProvider connectionProvider) {
         this.database = database;
         this.tableName = tableName;
         this.keys = keys;
+        this.cache = CacheBuilder.newBuilder().expireAfterAccess(cacheTtl, TimeUnit.SECONDS).build();
         this.connectionProvider = connectionProvider;
     }
 
     @Override
     public void doFill(Collection<Map<String, Object>> rows) throws SQLException {
         Set<String> unionColumns = getUnionColumns(rows);
-        List<List<Object>> allPkValues = new ArrayList<>();
+        Map<List<Object>, Map<String, Object>> missingRows = new HashMap<>();
         for (Map<String, Object> row : rows) {
-            List<Object> pkValues = getPkObjectValues(row);
-            allPkValues.add(pkValues);
+            String pkValuesStr = getPkValues(row);
+            Map<String, Object> cacheRow = findRowInCache(pkValuesStr);
+            if (cacheRow != null && containsAllColumns(row, unionColumns)) {
+                fillRow(row, cacheRow, unionColumns);
+            } else {
+                missingRows.put(getPkObjectValues(row), row);
+            }
         }
-        Map<String, Map<String, Object>> rowsInDb = batchFindRowsInDb(allPkValues, unionColumns);
-        for (Map<String, Object> row : rows) {
-            fillRow(row, rowsInDb.get(getPkValues(row)), unionColumns);
+        if (!missingRows.isEmpty()) {
+            Map<String, Map<String, Object>> rowsInDb = batchFindRowsInDb(new ArrayList<>(missingRows.keySet()), unionColumns);
+            for (Map.Entry<List<Object>, Map<String, Object>> entry : missingRows.entrySet()) {
+                fillRow(entry.getValue(), rowsInDb.get(concatPkValues(entry.getKey())), unionColumns);
+                updateCache(entry.getValue());
+            }
         }
     }
 
@@ -76,6 +86,20 @@ public class MultiKeyFiller implements GroupFiller {
             joiner.add(value.toString());
         }
         return joiner.toString();
+    }
+
+    private Map<String, Object> findRowInCache(String pkValuesStr) {
+        return cache.getIfPresent(pkValuesStr);
+    }
+
+    private void updateCache(Map<String, Object> row) {
+        String pkValuesStr = getPkValues(row);
+        Map<String, Object> cacheRow = cache.getIfPresent(pkValuesStr);
+        if (cacheRow == null) {
+            cache.put(pkValuesStr, row);
+        } else {
+            cacheRow.putAll(row);
+        }
     }
 
     /**
@@ -138,5 +162,14 @@ public class MultiKeyFiller implements GroupFiller {
                 return rows;
             }
         }
+    }
+
+    private boolean containsAllColumns(Map<String, Object> row, Set<String> unionColumns) {
+        for (String column : unionColumns) {
+            if (!row.containsKey(column)) {
+                return false;
+            }
+        }
+        return true;
     }
 }

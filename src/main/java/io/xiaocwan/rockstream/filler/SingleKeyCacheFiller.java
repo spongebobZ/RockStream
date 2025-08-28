@@ -1,8 +1,8 @@
-package com.xiaocwan.filler;
+package io.xiaocwan.rockstream.filler;
 
 import com.google.common.cache.Cache;
 import com.google.common.cache.CacheBuilder;
-import com.xiaocwan.connection.SimpleConnectionProvider;
+import io.xiaocwan.rockstream.connection.SimpleConnectionProvider;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
