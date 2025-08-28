@@ -6,6 +6,7 @@ import io.xiaocwan.rockstream.output.StarRocksPipeOutputFormat;
 import io.xiaocwan.rockstream.output.StreamLoadHeaderBuilder;
 
 import java.util.Collection;
+import java.util.Map;
 
 /**
  * author: xiaocwan
@@ -32,8 +33,8 @@ public class SimpleWriter {
         if (builder.columnExpression != null && !builder.columnExpression.trim().isEmpty()) {
             streamLoadHeaderBuilder.setColumns(builder.columnExpression);
         }
-        this.outputFormat = new StarRocksPipeOutputFormat(builder().feHost, builder().loadPort, builder().username, builder().password,
-                streamLoadHeaderBuilder.build(), builder().zoneId);
+        this.outputFormat = new StarRocksPipeOutputFormat(builder.feHost, builder.loadPort, builder.username, builder.password,
+                streamLoadHeaderBuilder.build(), builder.zoneId);
         this.db = builder.db;
         this.table = builder.table;
     }
