@@ -94,7 +94,7 @@ public class FixedWriter {
      * @param table 表
      * @param rows 数据行，可以为Map列表，也可以为对象列表，对象要求可通过objectMapper转换成json string
      */
-    public void invoke(Collection<Object> rows) {
+    public void invoke(Collection<?> rows) {
         outputFormat.write(db, table, rows);
     }
 }
