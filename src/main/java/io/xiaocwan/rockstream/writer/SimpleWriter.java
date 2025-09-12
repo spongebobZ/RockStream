@@ -28,7 +28,7 @@ public class SimpleWriter {
     private SimpleWriter(Builder builder) {
         StreamLoadHeaderBuilder streamLoadHeaderBuilder = StreamLoadHeaderBuilder.builder()
                 .setBatchOutput()
-                .setTimezone(builder().zoneId)
+                .setTimezone(builder.zoneId)
                 .setIgnoreSize();
         if (builder.columnExpression != null && !builder.columnExpression.trim().isEmpty()) {
             streamLoadHeaderBuilder.setColumns(builder.columnExpression);

@@ -1,4 +1,8 @@
 import io.xiaocwan.rockstream.writer.SimpleWriter;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -28,6 +32,23 @@ public class SimpleWriterTest {
         rows.put("1", row1);
         rows.put("2", row2);
 
-        simpleWriter.invoke(rows.values());
+        Map<String, Score> scores = new HashMap<>();
+        Score score1 = new Score("10", "history", 90);
+        Score score2 = new Score("11", "sport", 80);
+        scores.put("1", score1);
+        scores.put("2", score2);
+
+
+        simpleWriter.invoke(scores.values());
+    }
+
+    @AllArgsConstructor
+    @NoArgsConstructor
+    @Getter
+    @Setter
+    static class Score {
+        public String id;
+        public String subject;
+        public int score;
     }
 }
